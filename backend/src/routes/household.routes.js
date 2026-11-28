@@ -11,14 +11,19 @@ import {
   handleGetHouseholdMembers,
   handleAddHouseholdMember,
 } from "../controllers/membership.controller.js";
+// Import our JWT authentication middleware
+import { requireAuth } from "../middleware/auth.middleware.js";
 
 // Initialize a dedicated router for household endpoints
 const householdRouter = Router();
 
+// Apply requireAuth to EVERY household and membership route below
+householdRouter.use(requireAuth);
+
 // GET /api/households -> fetch all households
 householdRouter.get("/", handleGetHouseholds);
 
-// POST /api/households -> create a new household
+// POST /api/households -> create a new household (and auto-add creator as ADMIN)
 householdRouter.post("/", handleCreateHousehold);
 
 // GET /api/households/:householdId/members -> fetch all members of a specific household

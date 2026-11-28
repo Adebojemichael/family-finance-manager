@@ -3,6 +3,8 @@ import express from "express";
 
 // Import our modular routes and middleware
 import healthRouter from "./routes/health.routes.js";
+// Import the auth router for signup and login
+import authRouter from "./routes/auth.routes.js";
 // Import the user router we just created (ES Modules require the .js extension)
 import userRouter from "./routes/user.routes.js";
 // Import the household router we just created
@@ -19,6 +21,10 @@ app.use(express.json());
 
 // Mount the health router at /api/health
 app.use("/api/health", healthRouter);
+
+// Mount the auth router at /api/auth
+// Handles /api/auth/register and /api/auth/login
+app.use("/api/auth", authRouter);
 
 // Mount the user router at /api/users
 // Any request starting with /api/users gets handed off to userRouter

@@ -29,3 +29,33 @@ export async function createUser({ full_name, email, password_hash }) {
   // Return the single newly created user object
   return result.rows[0];
 }
+
+// Find a single user by email for login verification
+// NOTE: This is the ONLY query that selects password_hash—never send password_hash in an HTTP response
+export async function findUserByEmail(email) {
+  const query = `
+    SELECT id, full_name, email, password_hash, is_active, created_at
+    FROM users
+    WHERE email = $1;
+  `;
+
+  const result = await pool.query(query, [email]);
+
+  // Return the matching user object, or null if no user has that email
+  return result.rows[0] || null;
+}
+
+// Find a single user by ID for protected routes like GET /api/auth/me
+// Explicitly excludes password_hash so sensitive data is never returned
+export async function findUserById(id) {
+  const query = `
+    SELECT id, full_name, email, is_active, created_at
+    FROM users
+    WHERE id = $1;
+  `;
+
+  const result = await pool.query(query, [id]);
+
+  // Return the matching user object, or null if no user has that ID
+  return result.rows[0] || null;
+}

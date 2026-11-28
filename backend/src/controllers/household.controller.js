@@ -38,8 +38,12 @@ export async function handleCreateHousehold(req, res) {
   // Extract the cleaned data (trimmed name, uppercased/defaulted currency_code)
   const { name, currency_code } = parsed.data;
 
-  // Save the household in PostgreSQL via the service layer
-  const newHousehold = await createHousehold({ name, currency_code });
+  // Save the household and auto-add the logged-in user (from requireAuth) as ADMIN
+  const newHousehold = await createHousehold({
+    name,
+    currency_code,
+    creator_user_id: req.user.userId,
+  });
 
   // Return 201 (Created) with the newly saved household
   res.status(201).json({
