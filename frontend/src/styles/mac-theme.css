@@ -1,0 +1,439 @@
+/* =========================================================
+   MAC Design System Skin for Bootstrap 5
+   ========================================================= */
+:root {
+  /* MAC brand & semantic palette */
+  --mac-primary: #99ea48;
+  --mac-primary-soft: rgba(153, 234, 72, 0.18);
+  --mac-primary-light: #bae289;
+  --mac-primary-dark: #99cf63;
+  --mac-primary-darker: #77b248;
+
+  --mac-ink: #010205;
+  --mac-night: #03070a;
+  --mac-bg: #f4f4f4;
+  --mac-surface: #ffffff;
+  --mac-muted: #f0f0f0;
+  --mac-border-subtle: #e6e6e6;
+  --mac-text-subtle: #6e7379;
+
+  --mac-info: #3ba0e6;
+  --mac-danger: #e8573a;
+  --mac-secondary: #6b2bea;
+
+  --mac-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --mac-shadow-float: 0 1.25rem 2.5rem -0.5rem rgba(1, 2, 5, 0.28);
+  --mac-shadow-card: 0 0.75rem 2rem -1rem rgba(1, 2, 5, 0.12);
+
+  /* Bootstrap 5 variable overrides */
+  --bs-font-sans-serif: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-bg: var(--mac-bg);
+  --bs-body-color: var(--mac-ink);
+  --bs-primary: var(--mac-primary);
+  --bs-danger: var(--mac-danger);
+  --bs-info: var(--mac-info);
+  --bs-border-color: var(--mac-border-subtle);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--mac-bg);
+  background-image: url("/images/noise.jpg");
+  background-size: 18.75rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Typography ---------- */
+.mac-display {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+}
+
+.mac-heading {
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.mac-subtle {
+  color: var(--mac-text-subtle);
+}
+
+.mac-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Surfaces & Dark Panels ---------- */
+.mac-card {
+  background-color: var(--mac-surface);
+  border: 1px solid var(--mac-border-subtle);
+  border-radius: 1.5rem;
+  box-shadow: var(--mac-shadow-card);
+  transition: transform 0.3s var(--mac-ease), box-shadow 0.3s var(--mac-ease);
+}
+
+.mac-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1.25rem 2.5rem -1rem rgba(1, 2, 5, 0.16);
+}
+
+.mac-panel-dark {
+  position: relative;
+  color: #ffffff;
+  background-color: var(--mac-night);
+  background-image: url("/images/bg-1.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 1.75rem;
+  box-shadow: var(--mac-shadow-float);
+  overflow: hidden;
+}
+
+.mac-badge-lime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--mac-primary-soft);
+  color: var(--mac-ink);
+}
+
+.mac-panel-dark .mac-badge-lime {
+  background-color: rgba(153, 234, 72, 0.16);
+  color: var(--mac-primary);
+}
+
+.mac-badge-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(232, 87, 58, 0.14);
+  color: var(--mac-danger);
+}
+
+/* ---------- MAC Pill Buttons ---------- */
+.btn-mac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.1rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border: 1px solid transparent;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--mac-ease);
+}
+
+.btn-mac:active {
+  transform: scale(0.97);
+}
+
+.btn-mac-sm {
+  min-height: 2.6rem;
+  padding: 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.btn-mac-primary {
+  background-color: var(--mac-primary);
+  color: var(--mac-ink);
+}
+
+.btn-mac-primary:hover {
+  background-color: var(--mac-primary-dark);
+  color: var(--mac-ink);
+}
+
+.btn-mac-dark {
+  background-color: var(--mac-ink);
+  color: #ffffff;
+}
+
+.btn-mac-dark:hover {
+  background-color: #23262b;
+  color: #ffffff;
+}
+
+.btn-mac-outline {
+  background-color: transparent;
+  color: var(--mac-ink);
+  border-color: var(--mac-ink);
+}
+
+.btn-mac-outline:hover {
+  background-color: var(--mac-ink);
+  color: #ffffff;
+}
+
+.btn-mac-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.btn-mac-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.btn-mac-circle {
+  width: 2.85rem;
+  height: 2.85rem;
+  min-height: 2.85rem;
+  padding: 0;
+  border-radius: 999px;
+}
+
+/* ---------- Forms & Inputs ---------- */
+/* ---------- Forms & Inputs ---------- */
+.mac-input,
+.form-control,
+.form-select {
+  border-radius: 0.95rem;
+  border: 1px solid var(--mac-border-subtle);
+  padding: 0.7rem 1rem;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Reserve space on the right for Bootstrap's dropdown arrow */
+.form-select {
+  padding-right: 2.5rem;
+  background-position: right 0.9rem center;
+  text-overflow: ellipsis;
+}
+
+.form-select.form-select-sm {
+  padding: 0.42rem 2.35rem 0.42rem 1rem;
+  background-position: right 0.85rem center;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--mac-ink);
+  box-shadow: 0 0 0 3px rgba(153, 234, 72, 0.35);
+}
+
+/* ---------- Sticky Top Navbar (Desktop + Mobile Header) ---------- */
+.mac-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(244, 244, 244, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--mac-border-subtle);
+}
+
+.mac-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.75rem;
+  background-color: var(--mac-ink);
+  color: var(--mac-primary);
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.mac-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--mac-text-subtle);
+  text-decoration: none;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mac-nav-link:hover {
+  color: var(--mac-ink);
+}
+
+/* MAC lime indicator dot under active link */
+.mac-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  transform: translateX(-50%) scale(0);
+  border-radius: 999px;
+  background-color: var(--mac-primary-darker);
+  transition: transform 0.3s var(--mac-ease);
+}
+
+.mac-nav-link.active {
+  color: var(--mac-ink);
+}
+
+.mac-nav-link.active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Profile avatar pill */
+.mac-avatar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.25rem 0.85rem 0.25rem 0.3rem;
+  border-radius: 999px;
+  background-color: #ffffff;
+  border: 1px solid var(--mac-border-subtle);
+  color: var(--mac-ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: border-color 0.2s ease, transform 0.2s var(--mac-ease);
+}
+
+.mac-avatar-pill:hover {
+  border-color: var(--mac-ink);
+  color: var(--mac-ink);
+}
+
+.mac-avatar-circle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background-color: var(--mac-primary);
+  color: var(--mac-ink);
+  font-weight: 700;
+  font-size: 0.82rem;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.mac-avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Mobile Fixed Bottom Tab Bar ---------- */
+.mac-bottom-nav {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  z-index: 1040;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background-color: rgba(3, 7, 10, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 1.5rem;
+  padding: 0.45rem 0.35rem;
+  box-shadow: var(--mac-shadow-float);
+}
+
+.mac-bottom-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.4rem 0.25rem;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 1rem;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.25s var(--mac-ease);
+}
+
+.mac-bottom-item i {
+  font-size: 1.2rem;
+  transition: transform 0.3s var(--mac-ease);
+}
+
+.mac-bottom-item.active {
+  color: var(--mac-primary);
+  background-color: rgba(153, 234, 72, 0.12);
+}
+
+.mac-bottom-item.active i {
+  transform: translateY(-2px) scale(1.08);
+}
+
+/* Leave breathing room on mobile so bottom nav never overlaps content */
+.mac-app-shell {
+  padding-bottom: 6.5rem;
+}
+
+@media (min-width: 992px) {
+  .mac-app-shell {
+    padding-bottom: 2.5rem;
+  }
+}
+
+/* ---------- MAC Animations ---------- */
+@keyframes macFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes macBarRise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.mac-reveal {
+  animation: macFadeUp 0.65s var(--mac-ease) both;
+  animation-delay: calc(var(--i, 0) * 75ms);
+}
+
+.mac-bar {
+  transform-origin: bottom;
+  animation: macBarRise 0.9s var(--mac-ease) both;
+  animation-delay: calc(var(--i, 0) * 90ms + 150ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-reveal,
+  .mac-bar {
+    animation: none !important;
+  }
+  .mac-card,
+  .btn-mac,
+  .mac-nav-link::after {
+    transition: none !important;
+  }
+}

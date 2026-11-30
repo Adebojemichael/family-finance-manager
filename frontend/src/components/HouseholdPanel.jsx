@@ -11,7 +11,6 @@ function HouseholdPanel({
   loading,
   error,
 }) {
-  // Controlled inputs for the "Create household" form
   const [name, setName] = useState("");
   const [currencyCode, setCurrencyCode] = useState("NGN");
   const [submitting, setSubmitting] = useState(false);
@@ -28,7 +27,6 @@ function HouseholdPanel({
         currency_code: currencyCode,
       });
 
-      // Clear the input and notify App.jsx so the new household appears and gets selected
       setName("");
       onHouseholdCreated(result.data);
     } catch (err) {
@@ -39,96 +37,162 @@ function HouseholdPanel({
   }
 
   return (
-    <aside className="household-panel">
-      <section className="household-list-section">
-        <h2>Your households</h2>
-
-        {loading && <p>Loading households...</p>}
-
-        {error && (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        )}
-
-        {!loading && !error && households.length === 0 && (
-          <p className="empty-state">
-            You do not belong to any household yet. Create one below to start tracking finances.
-          </p>
-        )}
-
-        {households.length > 0 && (
-          <ul className="household-list">
-            {households.map((household) => {
-              const isSelected = household.id === selectedHouseholdId;
-
-              return (
-                <li key={household.id} className="household-item">
-                  <button
-                    type="button"
-                    className={
-                      isSelected
-                        ? "household-button is-active"
-                        : "household-button"
-                    }
-                    aria-pressed={isSelected}
-                    onClick={() => onSelectHousehold(household.id)}
-                  >
-                    <span className="household-name">{household.name}</span>{" "}
-                    <span className="household-meta">
-                      ({household.currency_code} - {household.role})
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-
-      <section className="household-create-section">
-        <h3>Create a household</h3>
-
-        <form className="household-form" onSubmit={handleCreateSubmit}>
-          <div className="form-group">
-            <label htmlFor="household-name">Household name</label>
-            <input
-              id="household-name"
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Adeboje Family Budget"
-              required
-            />
+    <div className="row g-4">
+      {/* Left: Your Households List */}
+      <div className="col-lg-7">
+        <section className="mac-card p-4 h-100">
+          <div className="d-flex align-items-center justify-content-between mb-3">
+            <h2 className="h5 mac-heading mb-0">Your Households</h2>
+            <span className="mac-badge-lime">{households.length} total</span>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="household-currency">Currency</label>
-            <select
-              id="household-currency"
-              value={currencyCode}
-              onChange={(e) => setCurrencyCode(e.target.value)}
-            >
-              {CURRENCY_OPTIONS.map((code) => (
-                <option key={code} value={code}>
-                  {code}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {formError && (
-            <p className="form-error" role="alert">
-              {formError}
-            </p>
+          {loading && (
+            <div className="d-flex align-items-center gap-2 mac-subtle py-3">
+              <span className="spinner-border spinner-border-sm" />
+              Loading households...
+            </div>
           )}
 
-          <button type="submit" disabled={submitting}>
-            {submitting ? "Creating..." : "Create household"}
-          </button>
-        </form>
-      </section>
-    </aside>
+          {error && (
+            <div className="alert alert-danger rounded-4 py-2 px-3 small" role="alert">
+              {error}
+            </div>
+          )}
+
+          {!loading && !error && households.length === 0 && (
+            <div className="p-4 rounded-4 text-center" style={{ backgroundColor: "var(--mac-muted)" }}>
+              <i className="bi bi-house-add fs-2 d-block mb-2" />
+              <p className="fw-semibold mb-1">No household yet</p>
+              <p className="mac-subtle small mb-0">
+                Create your first household using the form to start tracking family finances.
+              </p>
+            </div>
+          )}
+
+          {households.length > 0 && (
+            <div className="d-flex flex-column gap-2">
+              {households.map((household) => {
+                const isSelected = String(household.id) === String(selectedHouseholdId);
+
+                return (
+                  <button
+                    key={household.id}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => onSelectHousehold(household.id)}
+                    className="d-flex align-items-center justify-content-between w-100 text-start p-3 rounded-4 border"
+                    style={{
+                      backgroundColor: isSelected ? "var(--mac-ink)" : "#ffffff",
+                      color: isSelected ? "#ffffff" : "var(--mac-ink)",
+                      borderColor: isSelected ? "var(--mac-ink)" : "var(--mac-border-subtle)",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <div className="d-flex align-items-center gap-3 min-w-0">
+                      <span
+                        className="d-grid flex-shrink-0"
+                        style={{
+                          placeItems: "center",
+                          width: "2.4rem",
+                          height: "2.4rem",
+                          borderRadius: "0.75rem",
+                          backgroundColor: isSelected
+                            ? "var(--mac-primary)"
+                            : "var(--mac-muted)",
+                          color: "var(--mac-ink)",
+                        }}
+                      >
+                        <i className="bi bi-house-door-fill" />
+                      </span>
+                      <div className="min-w-0">
+                        <div className="fw-semibold text-truncate">{household.name}</div>
+                        <div
+                          className="small"
+                          style={{
+                            color: isSelected
+                              ? "rgba(255,255,255,0.65)"
+                              : "var(--mac-text-subtle)",
+                          }}
+                        >
+                          {household.currency_code} · {household.role}
+                        </div>
+                      </div>
+                    </div>
+
+                    {isSelected && (
+                      <span className="mac-badge-lime flex-shrink-0">
+                        <i className="bi bi-check2" />
+                        Active
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      </div>
+
+      {/* Right: Create New Household */}
+      <div className="col-lg-5">
+        <section className="mac-card p-4 h-100">
+          <h3 className="h5 mac-heading mb-1">Create a Household</h3>
+          <p className="mac-subtle small mb-3">
+            Set up a shared space for a family budget or group pool.
+          </p>
+
+          <form onSubmit={handleCreateSubmit} className="d-flex flex-column gap-3">
+            <div>
+              <label htmlFor="household-name" className="form-label fw-semibold small">
+                Household name
+              </label>
+              <input
+                id="household-name"
+                type="text"
+                className="form-control"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="e.g. Adeboje Family Budget"
+                required
+              />
+            </div>
+
+            <div>
+              <label htmlFor="household-currency" className="form-label fw-semibold small">
+                Currency
+              </label>
+              <select
+                id="household-currency"
+                className="form-select"
+                value={currencyCode}
+                onChange={(e) => setCurrencyCode(e.target.value)}
+              >
+                {CURRENCY_OPTIONS.map((code) => (
+                  <option key={code} value={code}>
+                    {code}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {formError && (
+              <div className="alert alert-danger rounded-4 py-2 px-3 small mb-0" role="alert">
+                {formError}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="btn-mac btn-mac-primary w-100"
+              disabled={submitting}
+            >
+              <i className="bi bi-plus-lg" />
+              {submitting ? "Creating..." : "Create household"}
+            </button>
+          </form>
+        </section>
+      </div>
+    </div>
   );
 }
 
