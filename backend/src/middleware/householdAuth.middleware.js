@@ -1,44 +1,53 @@
-// Import our PostgreSQL connection pool
 import pool from "../config/db.js";
-// Reuse our existing Zod validator for :householdId URL parameters
 import { householdIdParamSchema } from "../validators/membership.validator.js";
 
-// Middleware to verify that the logged-in user is a member of the requested household
-// IMPORTANT: Must always run AFTER requireAuth so req.user.userId already exists
+// Middleware to verify the logged-in user is a member of :householdId
 export async function requireHouseholdMember(req, res, next) {
-  // Step 1: Validate and convert :householdId from a URL string to a positive integer
-  const parsedId = householdIdParamSchema.safeParse(req.params.householdId);
+  // Validate and convert :householdId from a URL string to a positive integer
+  const parsed = householdIdParamSchema.safeParse(req.params.householdId);
 
-  if (!parsedId.success) {
+  if (!parsed.success) {
     return res.status(400).json({
       status: "error",
-      message: parsedId.error.issues[0].message,
+      message: parsed.error.issues[0]?.message || "Invalid householdId",
     });
   }
 
-  const householdId = parsedId.data;
-  const userId = req.user.userId;
+  const householdId = parsed.data;
 
-  // Step 2: Check if a membership row exists linking this user to this household
+  // Check whether this user belongs to the requested household
   const query = `
     SELECT id, household_id, user_id, role, is_approver
     FROM household_memberships
     WHERE household_id = $1 AND user_id = $2;
   `;
-  const result = await pool.query(query, [householdId, userId]);
 
-  // Step 3: If no membership exists, block access with 403 (Forbidden)
-  if (result.rows.length === 0) {
+  const result = await pool.query(query, [householdId, req.user.userId]);
+  const membership = result.rows[0];
+
+  if (!membership) {
     return res.status(403).json({
       status: "error",
       message: "Access denied: you are not a member of this household",
     });
   }
 
-  // Step 4: Attach the validated householdId and membership details to req for downstream controllers
+  // Attach both the validated ID and membership record for downstream controllers
   req.householdId = householdId;
-  req.membership = result.rows[0];
+  req.membership = membership;
 
-  // Step 5: User is confirmed as a member—allow the request to continue
+  next();
+}
+
+// Middleware to verify the logged-in member has the ADMIN role in this household
+// IMPORTANT: Must always run AFTER requireHouseholdMember so req.membership already exists
+export function requireHouseholdAdmin(req, res, next) {
+  if (!req.membership || req.membership.role !== "ADMIN") {
+    return res.status(403).json({
+      status: "error",
+      message: "Access denied: only household admins can perform this action",
+    });
+  }
+
   next();
 }

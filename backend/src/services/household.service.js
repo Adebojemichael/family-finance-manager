@@ -1,16 +1,23 @@
 // Import our PostgreSQL connection pool
 import pool from "../config/db.js";
 
-// Fetch all households from the database, ordered by ID
-export async function getAllHouseholds() {
+// Fetch only the households that a specific logged-in user belongs to
+export async function getHouseholdsByUserId(userId) {
   const query = `
-    SELECT id, name, currency_code, created_at
-    FROM households
-    ORDER BY id ASC;
+    SELECT
+      h.id,
+      h.name,
+      h.currency_code,
+      h.created_at,
+      hm.role,
+      hm.is_approver
+    FROM households h
+    JOIN household_memberships hm ON h.id = hm.household_id
+    WHERE hm.user_id = $1
+    ORDER BY h.id ASC;
   `;
 
-  // Execute the query and return only the array of rows
-  const result = await pool.query(query);
+  const result = await pool.query(query, [userId]);
   return result.rows;
 }
 
@@ -46,8 +53,12 @@ export async function createHousehold({ name, currency_code, creator_user_id }) 
     // Step 4: Both inserts succeeded—permanently save both changes to PostgreSQL
     await client.query("COMMIT");
 
-    // Return the newly created household object
-    return newHousehold;
+    // Return the newly created household along with the creator's membership role
+    return {
+      ...newHousehold,
+      role: "ADMIN",
+      is_approver: true,
+    };
   } catch (error) {
     // If ANY query above failed, undo everything since BEGIN so no partial data is left behind
     await client.query("ROLLBACK");

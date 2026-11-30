@@ -1,0 +1,637 @@
+/* Import our design tokens and animations first */
+@import "./styles/tokens.css";
+@import "./styles/animations.css";
+
+/* ==========================================================================
+   1. BASE RESET & DOT-MATRIX CANVAS
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  /* Subtle architectural dot-matrix pattern */
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+p,
+dl,
+dt,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+/* ==========================================================================
+   2. REUSABLE FORMS, INPUTS & BUTTONS
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-secondary);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--ink-primary);
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+  transition: border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-soft);
+}
+
+/* Primary CTA button (sharp obsidian black -> cobalt blue on hover) */
+button[type="submit"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: var(--ink-primary);
+  border: 1px solid var(--ink-primary);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-snappy),
+    border-color var(--duration-fast) var(--ease-snappy),
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+}
+
+button[type="submit"]:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+button[type="submit"]:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-error {
+  padding: 0.6rem 0.75rem;
+  font-size: 13px;
+  color: var(--expense-ink);
+  background: var(--expense-bg);
+  border-left: 3px solid var(--expense-ink);
+  border-radius: var(--radius-sharp);
+}
+
+.empty-state {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   3. AUTH SCREEN (LOGIN / SIGN UP)
+   ========================================================================== */
+.app-loading,
+.app-auth {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.auth-section {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--ink-primary);
+  border-radius: var(--radius-card);
+  box-shadow: 0 12px 32px rgba(11, 14, 20, 0.06);
+}
+
+.auth-section h1 {
+  font-size: 2rem;
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+}
+
+.auth-section h2 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-blue);
+  margin-bottom: 1.75rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.auth-toggle {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.auth-toggle button {
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-blue);
+  background: transparent;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.auth-toggle button:hover {
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   4. APP SHELL & TOP HEADER
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.app-header h1 {
+  font-size: 1.5rem;
+}
+
+.user-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.user-controls button {
+  padding: 0.45rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-primary);
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.user-controls button:hover {
+  border-color: var(--ink-primary);
+  background: var(--surface-subtle);
+}
+
+/* Main two-column workspace: Sidebar (290px) + Ledger Area (fluid) */
+.app-main {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* ==========================================================================
+   5. HOUSEHOLD SIDEBAR PANEL
+   ========================================================================== */
+.household-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.household-list-section,
+.household-create-section {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.household-list-section h2,
+.household-create-section h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.household-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.household-button {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid transparent;
+  border-radius: var(--radius-sharp);
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-snappy);
+}
+
+.household-button:hover {
+  border-color: var(--accent-blue);
+  background: var(--surface);
+}
+
+.household-button.is-active {
+  background: var(--accent-blue-soft);
+  border-color: var(--accent-blue);
+  border-left: 3px solid var(--accent-blue);
+}
+
+.household-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-primary);
+}
+
+.household-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.household-button.is-active .household-meta {
+  color: var(--accent-blue);
+}
+
+.household-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* ==========================================================================
+   6. LEDGER DASHBOARD & SUMMARY CARDS
+   ========================================================================== */
+.ledger-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ledger-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.ledger-header h2 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.summary-section h3,
+.categories-section h3,
+.transaction-create-section h3,
+.transactions-list-section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+/* 4-card metrics row */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.summary-card {
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  transition: transform var(--duration-fast) var(--ease-snappy),
+    border-color var(--duration-fast) ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-blue);
+}
+
+.summary-card dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.summary-card dd {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+/* Highlight Net Balance (Card 3) with the deep telemetry blue aesthetic */
+.summary-card:nth-child(3) {
+  background: radial-gradient(
+      circle at 85% 20%,
+      rgba(27, 101, 184, 0.55),
+      transparent 60%
+    ),
+    var(--telemetry-bg-deep);
+  border-color: var(--telemetry-bg-deep);
+}
+
+.summary-card:nth-child(3) dt {
+  color: var(--telemetry-muted);
+}
+
+.summary-card:nth-child(3) dd {
+  color: var(--telemetry-ink);
+}
+
+/* ==========================================================================
+   7. CATEGORIES & TRANSACTION FORMS
+   ========================================================================== */
+.categories-section,
+.transaction-create-section,
+.transactions-list-section {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.category-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.65rem;
+  font-size: 13px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+}
+
+.category-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--accent-blue);
+}
+
+/* Grid layout so form inputs sit cleanly side by side */
+.category-form,
+.transaction-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.category-form .form-error,
+.transaction-form .form-error {
+  grid-column: 1 / -1;
+}
+
+/* ==========================================================================
+   8. TRANSACTION LEDGER TABLE
+   ========================================================================== */
+.transactions-list-section {
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.transactions-table th {
+  padding: 0.7rem 0.75rem;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--ink-primary);
+}
+
+.transactions-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: middle;
+}
+
+.transactions-table th:last-child,
+.transactions-table td:last-child {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Date column in crisp monospace */
+.transactions-table td:first-child {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+.tx-row {
+  transition: background-color var(--duration-fast) ease;
+}
+
+.tx-row:hover {
+  background: var(--surface-subtle);
+}
+
+.tx-income td:nth-child(2),
+.tx-income td:last-child {
+  color: var(--income-ink);
+}
+
+.tx-expense td:nth-child(2),
+.tx-expense td:last-child {
+  color: var(--expense-ink);
+}
+
+/* ==========================================================================
+   9. RESPONSIVE BREAKPOINT (TABLETS & SMALLER SCREENS)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .app-header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-main {
+    padding: 1rem;
+    grid-template-columns: 1fr;
+  }
+}
+/* ==========================================================================
+   8B. HOUSEHOLD MEMBERS SECTION
+   ========================================================================== */
+.members-section {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+}
+
+.members-section h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sharp);
+}
+
+.member-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.member-email {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.member-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.member-form .form-error {
+  grid-column: 1 / -1;
+}

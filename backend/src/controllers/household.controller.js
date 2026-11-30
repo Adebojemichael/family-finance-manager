@@ -1,14 +1,17 @@
 // Import the database functions from the household service
-import { getAllHouseholds, createHousehold } from "../services/household.service.js";
+import {
+  getHouseholdsByUserId,
+  createHousehold,
+} from "../services/household.service.js";
 // Import the Zod schema to validate incoming request bodies
 import { createHouseholdSchema } from "../validators/household.validator.js";
 
 // Controller for GET /api/households
-// Express 5 automatically forwards any thrown async errors to errorHandler
+// Returns only the households the authenticated user is a member of
 export async function handleGetHouseholds(req, res) {
-  const households = await getAllHouseholds();
+  const households = await getHouseholdsByUserId(req.user.userId);
 
-  // Return 200 (OK) with the count and list of households
+  // Return 200 (OK) with the count and list of the user's households
   res.status(200).json({
     status: "ok",
     count: households.length,

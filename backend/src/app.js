@@ -1,5 +1,7 @@
 // Import the Express framework
 import express from "express";
+// Import cors so our React frontend (port 5173) can call this API (port 3000)
+import cors from "cors";
 
 // Import our modular routes and middleware
 import healthRouter from "./routes/health.routes.js";
@@ -15,6 +17,13 @@ import { errorHandler } from "./middleware/error.middleware.js";
 
 // Create the Express application instance
 const app = express();
+
+// Enable CORS so browsers allow requests from our React frontend origin
+app.use(
+  cors({
+    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
+  })
+);
 
 // Built-in middleware: parses incoming JSON request bodies into req.body
 app.use(express.json());

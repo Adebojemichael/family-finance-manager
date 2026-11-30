@@ -1,0 +1,48 @@
+/* ==========================================================================
+   DESIGN TOKENS — Edit colors, fonts, radii, and motion speeds right here
+   ========================================================================== */
+:root {
+  /* Surfaces & Dot-Grid Canvas */
+  --bg-canvas: #eef2f6;
+  --bg-dot: #c7d3e2;
+  --surface: #ffffff;
+  --surface-subtle: #f7f9fc;
+
+  /* Deep Telemetry Surface (used on the Net Balance hero card) */
+  --telemetry-bg-deep: #091d36;
+  --telemetry-bg-glow: #1b65b8;
+  --telemetry-ink: #f8fafc;
+  --telemetry-muted: #9fc0e6;
+
+  /* Ink / Text Hierarchy */
+  --ink-primary: #0b0e14;
+  --ink-secondary: #475569;
+  --ink-muted: #64748b;
+
+  /* Brand Accent & Borders */
+  --accent-blue: #1b65b8;
+  --accent-blue-hover: #145096;
+  --accent-blue-soft: #e8f1fb;
+  --border-hairline: #d6dfe9;
+  --border-strong: #0b0e14;
+
+  /* Financial Semantics (restrained, high-contrast tones) */
+  --income-ink: #0f766e;
+  --income-bg: #ecfdf5;
+  --expense-ink: #b91c1c;
+  --expense-bg: #fef2f2;
+
+  /* Typography */
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  /* Sharp Geometry */
+  --radius-sharp: 2px;
+  --radius-card: 4px;
+
+  /* Motion Timing */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 380ms;
+}
